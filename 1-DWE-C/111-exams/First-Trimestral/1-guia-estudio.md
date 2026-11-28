@@ -47,7 +47,7 @@ Exam: Tuesday 1 December. It's multiple choice (a/b/c/d), +1 per correct answer,
 - Exercises: 17–24, and 26–29
 - Quiz: `node quiz.js tema3 10 slides=6-18`
 
-### Sat 28
+### Sat 28 (done)
 
 - Topic: Finish Tema 3 (document, generating HTML, window appearance, window.open, communication between windows, events, cookies, storage), then start Tema 4: built-in functions, defining and calling functions, callbacks.
 - English PDF: Tema 3, pages 12–18 (sections 14–23); Tema 4, pages 1–5 (sections 1–6)
