@@ -55,7 +55,7 @@ Exam: Tuesday 1 December. It's multiple choice (a/b/c/d), +1 per correct answer,
 - Exercises: 30, and 31–33
 - Quiz: `node quiz.js tema3`, then `node quiz.js tema4 5`
 
-### Sun 29
+### Sun 29 (done)
 
 - Topic: Rest of Tema 4: arrays, array methods, sort, map/filter/reduce, objects, properties.
 - English PDF: Tema 4, pages 5–15 (sections 7–19)
