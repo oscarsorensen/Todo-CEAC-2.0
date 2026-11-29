@@ -63,7 +63,7 @@ Exam: Tuesday 1 December. It's multiple choice (a/b/c/d), +1 per correct answer,
 - Exercises: 34–46
 - Quiz: `node quiz.js tema4`
 
-### Mon 30
+### Mon 30 (done)
 
 - Topic: Full mock exam, then review everything you missed in the English PDF section it points to
 - Exercises: redo any FAIL
