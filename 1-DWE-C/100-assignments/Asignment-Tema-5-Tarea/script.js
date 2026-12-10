@@ -8,6 +8,8 @@ const shippingCost = document.querySelector("#shipping-cost");
 const orderTotal = document.querySelector("#order-total");
 const orderSummary = document.querySelector("#order-summary");
 const notesCount = document.querySelector("#notes-count");
+const conditions = document.querySelector("#conditions");
+const payButton = document.querySelector("#pay-btn");
 
 const SHIPPING_COSTS = {
     standard: 3.95,
@@ -392,6 +394,7 @@ orderForm.addEventListener("submit", (event) => {
 
     orderForm.reset();
     notesCount.textContent = 0;
+    payButton.disabled = true;
     checkout.open = false;
     cart.length = 0;
     renderCart();
@@ -419,6 +422,12 @@ orderForm.addEventListener("input", (event) => {
     }
 
     clearErrorIfFixed(field.name);
+});
+
+payButton.disabled = !conditions.checked;
+
+conditions.addEventListener("change", () => {
+    payButton.disabled = !conditions.checked;
 });
 
 renderCart();
