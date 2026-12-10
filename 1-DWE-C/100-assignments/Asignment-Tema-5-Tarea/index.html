@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Matter Books</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Dark Matter Books</h1>
+    </header>
+
+    <main>
+        <section id="catalog">
+            <h2>Catalog</h2>
+
+            <article class="product" data-id="1" data-price="14.90">
+                <h3>Orbit of the Last Librarian</h3>
+                <p class="price">14.90 €</p>
+                <button type="button" class="add-btn">Add</button>
+            </article>
+
+            <article class="product" data-id="2" data-price="9.50">
+                <h3>Nebula Postcards</h3>
+                <p class="price">9.50 €</p>
+                <button type="button" class="add-btn">Add</button>
+            </article>
+
+            <article class="product" data-id="3" data-price="18.00">
+                <h3>The Martian Gardener's Handbook</h3>
+                <p class="price">18.00 €</p>
+                <button type="button" class="add-btn">Add</button>
+            </article>
+
+            <article class="product" data-id="4" data-price="12.75">
+                <h3>Signals from Proxima</h3>
+                <p class="price">12.75 €</p>
+                <button type="button" class="add-btn">Add</button>
+            </article>
+
+            <article class="product" data-id="5" data-price="21.90">
+                <h3>Black Hole Bedtime Stories</h3>
+                <p class="price">21.90 €</p>
+                <button type="button" class="add-btn">Add</button>
+            </article>
+
+            <article class="product" data-id="6" data-price="16.50">
+                <h3>The Last Train to Titan</h3>
+                <p class="price">16.50 €</p>
+                <button type="button" class="add-btn">Add</button>
+            </article>
+        </section>
+
+        <section id="cart">
+            <h2>Cart (<span id="cart-count">0</span>)</h2>
+            <ul id="cart-list"></ul>
+        </section>
+
+        <section id="order">
+            <h2>Order</h2>
+            <form id="order-form" action="#" method="post">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+
+                <label for="mobile">Mobile</label>
+                <input type="tel" id="mobile" name="mobile">
+
+                <label for="dni">DNI / ID</label>
+                <input type="text" id="dni" name="dni">
+
+                <label for="address">Address</label>
+                <input type="text" id="address" name="address">
+
+                <label for="postal-code">Postal code</label>
+                <input type="text" id="postal-code" name="postalCode">
+
+                <label for="province">Province</label>
+                <select id="province" name="province">
+                    <option value="">Choose a province</option>
+                    <option value="madrid">Madrid</option>
+                    <option value="barcelona">Barcelona</option>
+                    <option value="valencia">Valencia</option>
+                    <option value="sevilla">Sevilla</option>
+                    <option value="malaga">Málaga</option>
+                </select>
+
+                <fieldset>
+                    <legend>Shipping type</legend>
+                    <input type="radio" id="shipping-standard" name="shipping" value="standard">
+                    <label for="shipping-standard">Standard</label>
+
+                    <input type="radio" id="shipping-express" name="shipping" value="express">
+                    <label for="shipping-express">Express</label>
+
+                    <input type="radio" id="shipping-pickup" name="shipping" value="pickup">
+                    <label for="shipping-pickup">Store pickup</label>
+                </fieldset>
+
+                <label for="card-number">Card number</label>
+                <input type="text" id="card-number" name="cardNumber">
+
+                <label for="expiry">Expiry (MM/YY)</label>
+                <input type="text" id="expiry" name="expiry">
+
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" name="cvv">
+
+                <label for="notes">Notes</label>
+                <textarea id="notes" name="notes" rows="4"></textarea>
+
+                <input type="checkbox" id="conditions" name="conditions" value="accepted">
+                <label for="conditions">I accept the conditions</label>
+
+                <button type="submit" id="pay-btn" name="pay">Pay</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
