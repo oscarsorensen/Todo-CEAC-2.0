@@ -7,14 +7,24 @@ const shippingCost = document.querySelector("#shipping-cost");
 const orderTotal = document.querySelector("#order-total");
 const orderSummary = document.querySelector("#order-summary");
 const notesCount = document.querySelector("#notes-count");
-const conditions = document.querySelector("#conditions");
-const payButton = document.querySelector("#pay-btn");
 
 const SHIPPING_COSTS = {
     standard: 3.95,
     express: 7.95,
     pickup: 0,
 };
+
+const REQUIRED_TEXT_FIELDS = [
+    { field: "name", message: "Enter your name." },
+    { field: "email", message: "Enter your email." },
+    { field: "mobile", message: "Enter your mobile number." },
+    { field: "dni", message: "Enter your DNI / ID." },
+    { field: "address", message: "Enter your address." },
+    { field: "postalCode", message: "Enter your postal code." },
+    { field: "cardNumber", message: "Enter your card number." },
+    { field: "expiry", message: "Enter the expiry date." },
+    { field: "cvv", message: "Enter the CVV." },
+];
 
 const cart = [];
 
@@ -53,6 +63,74 @@ function updateOrderTotals() {
     orderTotal.textContent = formatEuros(getCartTotal() + shipping);
 }
 
+function validate() {
+    const errors = [];
+
+    for (const required of REQUIRED_TEXT_FIELDS) {
+        if (orderForm.elements[required.field].value.trim() === "") {
+            errors.push(required);
+        }
+    }
+
+    if (orderForm.province.value === "") {
+        errors.push({ field: "province", message: "Choose a province." });
+    }
+    if (!getCheckedShipping()) {
+        errors.push({ field: "shipping", message: "Choose a shipping type." });
+    }
+    if (!orderForm.conditions.checked) {
+        errors.push({ field: "conditions", message: "You must accept the conditions." });
+    }
+    if (cart.length === 0) {
+        errors.push({ field: "cart", message: "Your cart is empty." });
+    }
+
+    return errors;
+}
+
+function getErrorElement(field) {
+    if (field === "cart") return cartList;
+    if (field === "shipping") return orderForm.shipping[0].closest("fieldset");
+    return orderForm.elements[field];
+}
+
+function showError(error) {
+    const element = getErrorElement(error.field);
+    element.classList.add("error");
+
+    const message = document.createElement("span");
+    message.className = "error-message";
+    message.dataset.for = error.field;
+    message.textContent = error.message;
+
+    if (error.field === "conditions") {
+        element.labels[0].after(message);
+    } else {
+        element.after(message);
+    }
+}
+
+function clearError(field) {
+    getErrorElement(field).classList.remove("error");
+    const message = document.querySelector('.error-message[data-for="' + field + '"]');
+    if (message) message.remove();
+}
+
+function clearErrorIfFixed(field) {
+    const stillWrong = validate().some((error) => error.field === field);
+    if (!stillWrong) clearError(field);
+}
+
+function focusError(error) {
+    if (error.field === "cart") {
+        catalog.querySelector(".add-btn").focus();
+    } else if (error.field === "shipping") {
+        orderForm.shipping[0].focus();
+    } else {
+        getErrorElement(error.field).focus();
+    }
+}
+
 function createButton(text, action) {
     const button = document.createElement("button");
     button.type = "button";
@@ -86,6 +164,7 @@ function renderCart() {
     cartCount.textContent = units;
     cartTotal.textContent = formatEuros(getCartTotal());
     updateOrderTotals();
+    clearErrorIfFixed("cart");
 }
 
 function addToCart(product) {
@@ -142,6 +221,23 @@ orderForm.addEventListener("change", (event) => {
 
 orderForm.addEventListener("submit", (event) => {
     event.preventDefault();
+
+    for (const message of document.querySelectorAll(".error-message")) {
+        message.remove();
+    }
+    for (const element of document.querySelectorAll(".error")) {
+        element.classList.remove("error");
+    }
+
+    const errors = validate();
+    if (errors.length > 0) {
+        orderSummary.innerHTML = "";
+        for (const error of errors) {
+            showError(error);
+        }
+        focusError(errors[0]);
+        return;
+    }
 
     const data = new FormData(orderForm);
     const province = orderForm.province;
@@ -205,10 +301,6 @@ orderForm.addEventListener("input", (event) => {
     } else if (field.name === "notes") {
         notesCount.textContent = field.value.length;
     }
-});
 
-payButton.disabled = !conditions.checked;
-
-conditions.addEventListener("change", () => {
-    payButton.disabled = !conditions.checked;
+    clearErrorIfFixed(field.name);
 });

@@ -1,0 +1,9 @@
+.error {
+    border: 2px solid #e5484d;
+}
+
+.error-message {
+    display: block;
+    color: #e5484d;
+    font-size: 0.9em;
+}
