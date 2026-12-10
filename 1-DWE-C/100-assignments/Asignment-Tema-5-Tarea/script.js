@@ -14,15 +14,17 @@ const SHIPPING_COSTS = {
     pickup: 0,
 };
 
+const DNI_LETTERS = "TRWAGMYFPDXBNJZSQVHLCKE";
+
 const REQUIRED_TEXT_FIELDS = [
-    { field: "name", message: "Enter your name." },
-    { field: "email", message: "Enter your email." },
-    { field: "mobile", message: "Enter your mobile number." },
-    { field: "dni", message: "Enter your DNI / ID." },
+    { field: "name", message: "Enter your name.", check: checkName },
+    { field: "email", message: "Enter your email.", check: checkEmail },
+    { field: "mobile", message: "Enter your mobile number.", check: checkMobile },
+    { field: "dni", message: "Enter your DNI / ID.", check: checkDni },
     { field: "address", message: "Enter your address." },
-    { field: "postalCode", message: "Enter your postal code." },
-    { field: "cardNumber", message: "Enter your card number." },
-    { field: "expiry", message: "Enter the expiry date." },
+    { field: "postalCode", message: "Enter your postal code.", check: checkPostalCode },
+    { field: "cardNumber", message: "Enter your card number.", check: checkCardNumber },
+    { field: "expiry", message: "Enter the expiry date.", check: checkExpiry },
     { field: "cvv", message: "Enter the CVV." },
 ];
 
@@ -63,12 +65,80 @@ function updateOrderTotals() {
     orderTotal.textContent = formatEuros(getCartTotal() + shipping);
 }
 
+function checkName(value) {
+    if (!/^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+$/.test(value)) {
+        return "The name can only contain letters and spaces.";
+    }
+    return "";
+}
+
+function checkEmail(value) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+        return "Enter a valid email, for example name@example.com.";
+    }
+    return "";
+}
+
+function checkMobile(value) {
+    if (!/^[67]\d{8}$/.test(value)) {
+        return "The mobile must have 9 digits and start with 6 or 7.";
+    }
+    return "";
+}
+
+function checkPostalCode(value) {
+    if (!/^\d{5}$/.test(value)) {
+        return "The postal code must have exactly 5 digits.";
+    }
+    return "";
+}
+
+function checkDni(value) {
+    if (!/^\d{8}[A-Za-z]$/.test(value)) {
+        return "The DNI must have 8 digits and a letter.";
+    }
+    const number = Number(value.slice(0, 8));
+    const letter = value.slice(8).toUpperCase();
+    if (DNI_LETTERS[number % 23] !== letter) {
+        return "The DNI letter is not correct.";
+    }
+    return "";
+}
+
+function checkCardNumber(value) {
+    if (!/^\d{16}$/.test(value.replace(/\s/g, ""))) {
+        return "The card number must have 16 digits.";
+    }
+    return "";
+}
+
+function checkExpiry(value) {
+    if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(value)) {
+        return "The expiry date must be MM/YY with a month from 01 to 12.";
+    }
+    const month = Number(value.slice(0, 2));
+    const year = 2000 + Number(value.slice(3));
+    const now = new Date();
+    const currentMonth = now.getMonth() + 1;
+    if (year < now.getFullYear() || (year === now.getFullYear() && month < currentMonth)) {
+        return "The card has expired.";
+    }
+    return "";
+}
+
 function validate() {
     const errors = [];
 
     for (const required of REQUIRED_TEXT_FIELDS) {
-        if (orderForm.elements[required.field].value.trim() === "") {
-            errors.push(required);
+        const value = orderForm.elements[required.field].value.trim();
+
+        if (value === "") {
+            errors.push({ field: required.field, message: required.message });
+        } else if (required.check) {
+            const formatError = required.check(value);
+            if (formatError) {
+                errors.push({ field: required.field, message: formatError });
+            }
         }
     }
 
