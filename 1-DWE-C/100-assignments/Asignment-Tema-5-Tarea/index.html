@@ -60,69 +60,71 @@
         </section>
 
         <section id="order">
-            <h2>Order</h2>
-            <form id="order-form" action="#" method="post">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name">
+            <details id="checkout">
+                <summary><h2>Order</h2></summary>
+                <form id="order-form" action="#" method="post">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name">
 
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email">
 
-                <label for="mobile">Mobile</label>
-                <input type="tel" id="mobile" name="mobile" inputmode="numeric">
+                    <label for="mobile">Mobile</label>
+                    <input type="tel" id="mobile" name="mobile" inputmode="numeric">
 
-                <label for="dni">DNI / ID</label>
-                <input type="text" id="dni" name="dni">
+                    <label for="dni">DNI / ID</label>
+                    <input type="text" id="dni" name="dni">
 
-                <label for="address">Address</label>
-                <input type="text" id="address" name="address">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" name="address">
 
-                <label for="postal-code">Postal code</label>
-                <input type="text" id="postal-code" name="postalCode">
+                    <label for="postal-code">Postal code</label>
+                    <input type="text" id="postal-code" name="postalCode">
 
-                <label for="province">Province</label>
-                <select id="province" name="province">
-                    <option value="">Choose a province</option>
-                    <option value="madrid">Madrid</option>
-                    <option value="barcelona">Barcelona</option>
-                    <option value="valencia">Valencia</option>
-                    <option value="sevilla">Sevilla</option>
-                    <option value="malaga">Málaga</option>
-                </select>
+                    <label for="province">Province</label>
+                    <select id="province" name="province">
+                        <option value="">Choose a province</option>
+                        <option value="madrid">Madrid</option>
+                        <option value="barcelona">Barcelona</option>
+                        <option value="valencia">Valencia</option>
+                        <option value="sevilla">Sevilla</option>
+                        <option value="malaga">Málaga</option>
+                    </select>
 
-                <fieldset>
-                    <legend>Shipping type</legend>
-                    <input type="radio" id="shipping-standard" name="shipping" value="standard">
-                    <label for="shipping-standard">Standard</label>
+                    <fieldset>
+                        <legend>Shipping type</legend>
+                        <input type="radio" id="shipping-standard" name="shipping" value="standard">
+                        <label for="shipping-standard">Standard</label>
 
-                    <input type="radio" id="shipping-express" name="shipping" value="express">
-                    <label for="shipping-express">Express</label>
+                        <input type="radio" id="shipping-express" name="shipping" value="express">
+                        <label for="shipping-express">Express</label>
 
-                    <input type="radio" id="shipping-pickup" name="shipping" value="pickup">
-                    <label for="shipping-pickup">Store pickup</label>
-                </fieldset>
+                        <input type="radio" id="shipping-pickup" name="shipping" value="pickup">
+                        <label for="shipping-pickup">Store pickup</label>
+                    </fieldset>
 
-                <p>Shipping: <span id="shipping-cost">0.00 €</span></p>
-                <p>Order total: <span id="order-total">0.00 €</span></p>
+                    <p>Shipping: <span id="shipping-cost">0.00 €</span></p>
+                    <p>Order total: <span id="order-total">0.00 €</span></p>
 
-                <label for="card-number">Card number</label>
-                <input type="text" id="card-number" name="cardNumber" inputmode="numeric">
+                    <label for="card-number">Card number</label>
+                    <input type="text" id="card-number" name="cardNumber" inputmode="numeric">
 
-                <label for="expiry">Expiry (MM/YY)</label>
-                <input type="text" id="expiry" name="expiry" inputmode="numeric">
+                    <label for="expiry">Expiry (MM/YY)</label>
+                    <input type="text" id="expiry" name="expiry" inputmode="numeric">
 
-                <label for="cvv">CVV</label>
-                <input type="text" id="cvv" name="cvv" inputmode="numeric">
+                    <label for="cvv">CVV</label>
+                    <input type="text" id="cvv" name="cvv" inputmode="numeric">
 
-                <label for="notes">Notes</label>
-                <textarea id="notes" name="notes" rows="4"></textarea>
-                <p><span id="notes-count">0</span> characters</p>
+                    <label for="notes">Notes</label>
+                    <textarea id="notes" name="notes" rows="4"></textarea>
+                    <p><span id="notes-count">0</span> characters</p>
 
-                <input type="checkbox" id="conditions" name="conditions" value="accepted">
-                <label for="conditions">I accept the conditions</label>
+                    <input type="checkbox" id="conditions" name="conditions" value="accepted">
+                    <label for="conditions">I accept the conditions</label>
 
-                <button type="submit" id="pay-btn" name="pay">Pay</button>
-            </form>
+                    <button type="submit" id="pay-btn" name="pay">Pay</button>
+                </form>
+            </details>
 
             <div id="order-summary"></div>
         </section>

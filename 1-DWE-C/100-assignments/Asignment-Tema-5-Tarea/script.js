@@ -3,6 +3,7 @@ const cartCount = document.querySelector("#cart-count");
 const cartList = document.querySelector("#cart-list");
 const cartTotal = document.querySelector("#cart-total");
 const orderForm = document.querySelector("#order-form");
+const checkout = document.querySelector("#checkout");
 const shippingCost = document.querySelector("#shipping-cost");
 const orderTotal = document.querySelector("#order-total");
 const orderSummary = document.querySelector("#order-summary");
@@ -384,14 +385,14 @@ orderForm.addEventListener("submit", (event) => {
     newOrderButton.textContent = "New order";
     newOrderButton.addEventListener("click", () => {
         orderSummary.innerHTML = "";
-        orderForm.hidden = false;
+        checkout.open = true;
     });
 
     orderSummary.append(lines, shippingLine, totalLine, thanks, newOrderButton);
 
     orderForm.reset();
     notesCount.textContent = 0;
-    orderForm.hidden = true;
+    checkout.open = false;
     cart.length = 0;
     renderCart();
     orderSummary.scrollIntoView();
