@@ -6,6 +6,9 @@ const orderForm = document.querySelector("#order-form");
 const shippingCost = document.querySelector("#shipping-cost");
 const orderTotal = document.querySelector("#order-total");
 const orderSummary = document.querySelector("#order-summary");
+const notesCount = document.querySelector("#notes-count");
+const conditions = document.querySelector("#conditions");
+const payButton = document.querySelector("#pay-btn");
 
 const SHIPPING_COSTS = {
     standard: 3.95,
@@ -17,6 +20,10 @@ const cart = [];
 
 function formatEuros(amount) {
     return amount.toFixed(2) + " €";
+}
+
+function onlyDigits(value) {
+    return value.replace(/\D/g, "");
 }
 
 function lineText(item) {
@@ -177,4 +184,31 @@ orderForm.addEventListener("submit", (event) => {
     totalLine.textContent = "Total: " + formatEuros(getCartTotal() + shipping);
 
     orderSummary.append(lines, shippingLine, totalLine);
+});
+
+orderForm.addEventListener("input", (event) => {
+    const field = event.target;
+
+    if (field.name === "cardNumber") {
+        const digits = onlyDigits(field.value).slice(0, 16);
+        field.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+    } else if (field.name === "expiry") {
+        const digits = onlyDigits(field.value).slice(0, 4);
+        const deleting = event.inputType === "deleteContentBackward";
+        if (digits.length > 2 || (digits.length === 2 && !deleting)) {
+            field.value = digits.slice(0, 2) + "/" + digits.slice(2);
+        } else {
+            field.value = digits;
+        }
+    } else if (field.name === "cvv" || field.name === "mobile") {
+        field.value = onlyDigits(field.value);
+    } else if (field.name === "notes") {
+        notesCount.textContent = field.value.length;
+    }
+});
+
+payButton.disabled = !conditions.checked;
+
+conditions.addEventListener("change", () => {
+    payButton.disabled = !conditions.checked;
 });
