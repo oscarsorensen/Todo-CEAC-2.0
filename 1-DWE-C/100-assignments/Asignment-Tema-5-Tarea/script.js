@@ -28,7 +28,30 @@ const REQUIRED_TEXT_FIELDS = [
     { field: "cvv", message: "Enter the CVV." },
 ];
 
-const cart = [];
+const CART_KEY = "darkMatterCart";
+
+const cart = loadCart();
+
+function loadCart() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(CART_KEY));
+        if (!Array.isArray(saved)) return [];
+        return saved.filter((item) =>
+            item &&
+            typeof item.id === "string" &&
+            typeof item.name === "string" &&
+            typeof item.price === "number" &&
+            Number.isInteger(item.quantity) &&
+            item.quantity > 0
+        );
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveCart() {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
 
 function formatEuros(amount) {
     return amount.toFixed(2) + " €";
@@ -235,6 +258,7 @@ function renderCart() {
     cartTotal.textContent = formatEuros(getCartTotal());
     updateOrderTotals();
     clearErrorIfFixed("cart");
+    saveCart();
 }
 
 function addToCart(product) {
@@ -320,7 +344,10 @@ orderForm.addEventListener("submit", (event) => {
     orderSummary.innerHTML = "";
 
     const title = document.createElement("h3");
-    title.textContent = "Order summary";
+    title.textContent = "Order confirmed";
+
+    const orderNumber = document.createElement("p");
+    orderNumber.textContent = "Order number: DMB-" + Date.now();
 
     const details = [
         "Name: " + data.get("name"),
@@ -329,7 +356,7 @@ orderForm.addEventListener("submit", (event) => {
         "Shipping: " + shippingName,
     ];
 
-    orderSummary.append(title);
+    orderSummary.append(title, orderNumber);
     for (const text of details) {
         const p = document.createElement("p");
         p.textContent = text;
@@ -349,7 +376,25 @@ orderForm.addEventListener("submit", (event) => {
     const totalLine = document.createElement("p");
     totalLine.textContent = "Total: " + formatEuros(getCartTotal() + shipping);
 
-    orderSummary.append(lines, shippingLine, totalLine);
+    const thanks = document.createElement("p");
+    thanks.textContent = "Thank you for shopping at Dark Matter Books! Your books are on their way.";
+
+    const newOrderButton = document.createElement("button");
+    newOrderButton.type = "button";
+    newOrderButton.textContent = "New order";
+    newOrderButton.addEventListener("click", () => {
+        orderSummary.innerHTML = "";
+        orderForm.hidden = false;
+    });
+
+    orderSummary.append(lines, shippingLine, totalLine, thanks, newOrderButton);
+
+    orderForm.reset();
+    notesCount.textContent = 0;
+    orderForm.hidden = true;
+    cart.length = 0;
+    renderCart();
+    orderSummary.scrollIntoView();
 });
 
 orderForm.addEventListener("input", (event) => {
@@ -374,3 +419,5 @@ orderForm.addEventListener("input", (event) => {
 
     clearErrorIfFixed(field.name);
 });
+
+renderCart();
