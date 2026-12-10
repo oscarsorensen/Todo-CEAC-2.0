@@ -2,11 +2,48 @@ const catalog = document.querySelector("#catalog");
 const cartCount = document.querySelector("#cart-count");
 const cartList = document.querySelector("#cart-list");
 const cartTotal = document.querySelector("#cart-total");
+const orderForm = document.querySelector("#order-form");
+const shippingCost = document.querySelector("#shipping-cost");
+const orderTotal = document.querySelector("#order-total");
+const orderSummary = document.querySelector("#order-summary");
+
+const SHIPPING_COSTS = {
+    standard: 3.95,
+    express: 7.95,
+    pickup: 0,
+};
 
 const cart = [];
 
 function formatEuros(amount) {
     return amount.toFixed(2) + " €";
+}
+
+function lineText(item) {
+    return item.name + " x " + item.quantity + " = " + formatEuros(item.price * item.quantity);
+}
+
+function getCartTotal() {
+    let total = 0;
+    for (const item of cart) {
+        total += item.price * item.quantity;
+    }
+    return total;
+}
+
+function getCheckedShipping() {
+    return orderForm.querySelector('input[name="shipping"]:checked');
+}
+
+function getShippingCost() {
+    const checked = getCheckedShipping();
+    return checked ? SHIPPING_COSTS[checked.value] : 0;
+}
+
+function updateOrderTotals() {
+    const shipping = getShippingCost();
+    shippingCost.textContent = formatEuros(shipping);
+    orderTotal.textContent = formatEuros(getCartTotal() + shipping);
 }
 
 function createButton(text, action) {
@@ -20,18 +57,15 @@ function createButton(text, action) {
 function renderCart() {
     cartList.innerHTML = "";
     let units = 0;
-    let total = 0;
 
     for (const item of cart) {
-        const subtotal = item.price * item.quantity;
         units += item.quantity;
-        total += subtotal;
 
         const li = document.createElement("li");
         li.dataset.id = item.id;
 
         const info = document.createElement("span");
-        info.textContent = item.name + " x " + item.quantity + " = " + formatEuros(subtotal);
+        info.textContent = lineText(item);
 
         li.append(
             info,
@@ -43,7 +77,8 @@ function renderCart() {
     }
 
     cartCount.textContent = units;
-    cartTotal.textContent = formatEuros(total);
+    cartTotal.textContent = formatEuros(getCartTotal());
+    updateOrderTotals();
 }
 
 function addToCart(product) {
@@ -90,4 +125,56 @@ cartList.addEventListener("click", (event) => {
     }
 
     renderCart();
+});
+
+orderForm.addEventListener("change", (event) => {
+    if (event.target.name === "shipping") {
+        updateOrderTotals();
+    }
+});
+
+orderForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const data = new FormData(orderForm);
+    const province = orderForm.province;
+    const checked = getCheckedShipping();
+    const shippingName = checked
+        ? orderForm.querySelector('label[for="' + checked.id + '"]').textContent
+        : "None";
+    const shipping = getShippingCost();
+
+    orderSummary.innerHTML = "";
+
+    const title = document.createElement("h3");
+    title.textContent = "Order summary";
+
+    const details = [
+        "Name: " + data.get("name"),
+        "Address: " + data.get("address") + ", " + data.get("postalCode"),
+        "Province: " + province.options[province.selectedIndex].text,
+        "Shipping: " + shippingName,
+    ];
+
+    orderSummary.append(title);
+    for (const text of details) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        orderSummary.append(p);
+    }
+
+    const lines = document.createElement("ul");
+    for (const item of cart) {
+        const li = document.createElement("li");
+        li.textContent = lineText(item);
+        lines.append(li);
+    }
+
+    const shippingLine = document.createElement("p");
+    shippingLine.textContent = "Shipping cost: " + formatEuros(shipping);
+
+    const totalLine = document.createElement("p");
+    totalLine.textContent = "Total: " + formatEuros(getCartTotal() + shipping);
+
+    orderSummary.append(lines, shippingLine, totalLine);
 });

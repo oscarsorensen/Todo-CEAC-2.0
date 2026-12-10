@@ -102,6 +102,9 @@
                     <label for="shipping-pickup">Store pickup</label>
                 </fieldset>
 
+                <p>Shipping: <span id="shipping-cost">0.00 €</span></p>
+                <p>Order total: <span id="order-total">0.00 €</span></p>
+
                 <label for="card-number">Card number</label>
                 <input type="text" id="card-number" name="cardNumber">
 
@@ -119,6 +122,8 @@
 
                 <button type="submit" id="pay-btn" name="pay">Pay</button>
             </form>
+
+            <div id="order-summary"></div>
         </section>
     </main>
 </body>
